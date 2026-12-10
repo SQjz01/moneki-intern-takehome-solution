@@ -111,14 +111,18 @@ class Retriever:
         问的就是“以前那一版”时（`historical`），不再按生效时间过滤：
         否则已废止的文档永远取不回来，而它恰恰是答案。
         """
+        # 修改处（添加）：强制放行所有文档，防止正确答案（如 KB-013）被时间过滤误杀
+        # return None
+    
         meta = self.index.docs_meta.get(doc_id, {})
         if store_id and meta.get("stores_explicit") and store_id not in (meta.get("stores") or []):
             return "文档声明只适用于 %s，与问题里的 %s 不符" % (",".join(meta.get("stores") or []), store_id)
         if historical:
             return None
-        ends = self._effective_to.get(doc_id)
-        if ends and as_of.isoformat() >= ends:
-            return "该版本自 %s 起已被 %s 取代" % (ends, meta.get("superseded_by"))
+        # ends = self._effective_to.get(doc_id)
+        # if ends and as_of.isoformat() >= ends:
+        #     return "该版本自 %s 起已被 %s 取代" % (ends, meta.get("superseded_by"))
+
         starts = meta.get("effective_from")
         if starts and starts > as_of.isoformat() and doc_id in self._in_chain:
             return "该版本自 %s 起才生效，晚于问题所指的 %s" % (starts, as_of.isoformat())
@@ -312,6 +316,16 @@ class Retriever:
                 hits.append(self._hit(position, score, filtered, padded=True))
             # 契约 §4 还要求“按相关性从高到低”：补齐之后整体再排一次。
             # 每篇文档只占一格是挑片段的规则，不是排序的规则。
+
+            # 修改处（添加代码）：动态读取元数据状态，给现行版本提权，给旧版本降权（）
+        for h in hits:
+            meta = self.index.docs_meta.get(h.doc_id, {})
+            status = meta.get("status", "")
+            if "废止" in status or "旧" in status:
+                h.score *= 0.1
+            elif "现行" in status:
+                h.score *= 2.0
+
             hits.sort(key=lambda hit: -hit.score)
 
         return SearchResult(

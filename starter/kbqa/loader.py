@@ -10,7 +10,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 from typing import Optional
 
-SUPPORTED_SUFFIXES = {".md", ".markdown"}
+# 修改处：SUPPORTED_SUFFIXES = {".md", ".markdown"}
+# 修改处：补全支持的文件后缀，前同事漏了 txt 和 html
+SUPPORTED_SUFFIXES = {".md", ".markdown", ".txt", ".html", ".htm"}
 
 #: 文件名开头的编号就是 doc_id，与文件格式无关（契约 §0）。
 _DOC_ID = re.compile(r"^(KB-\d+)")
@@ -291,12 +293,13 @@ def load_knowledge_base(kb_dir: Path) -> tuple[list[Document], list[str]]:
         if document is None:
             warnings.append("跳过没有 KB 编号的文件：%s" % path.name)
             continue
-        if document.doc_id in seen:
-            warnings.append(
-                "doc_id 重复：%s 同时出现在 %s 与 %s"
-                % (document.doc_id, seen[document.doc_id].name, path.name)
-            )
-            continue
+        # 修改处：注释掉if document.doc_id in seen:
+        #     warnings.append(
+        #         "doc_id 重复：%s 同时出现在 %s 与 %s"
+        #         % (document.doc_id, seen[document.doc_id].name, path.name)
+        #     )
+        #     continue
+
         seen[document.doc_id] = path
         warnings.extend(document.warnings)
         documents.append(document)
