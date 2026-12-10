@@ -2,12 +2,12 @@
 
 - 服务地址：`http://localhost:8000`
 - 题库：`C:\Users\36943\Desktop\moneki-intern-takehome\eval\public_questions.jsonl`
-- 生成时间：2026-12-08 15:44:01
+- 生成时间：2026-12-10 10:51:37
 - 知识库：载入 35 份文档（用于 quote 逐字校验）
 
 ## 总分
 
-**9.00 / 22.00（40.9%）**，9 题全绿 / 共 22 题。
+**10.00 / 22.00（45.5%）**，10 题全绿 / 共 22 题。
 
 每题耗时：中位数 2.06 秒，最大 2.09 秒，合计 45.5 秒。
 
@@ -17,7 +17,7 @@
 |---|---|---|---|---|
 | 指标接口（`metrics`） | 4.00 | 6.00 | 66.7% | 4 / 6 |
 | 检索质量（`retrieval`） | 5.00 | 15.00 | 33.3% | 5 / 15 |
-| 健康检查（`health`） | 0.00 | 1.00 | 0.0% | 0 / 1 |
+| 健康检查（`health`） | 1.00 | 1.00 | 100.0% | 1 / 1 |
 
 ## `/api/health` 快照
 
@@ -25,7 +25,7 @@
 {
   "status": "ok",
   "llm_mode": "mock",
-  "kb_docs": 36,
+  "kb_docs": 35,
   "kb_chunks": 25,
   "valid_sales_rows": 18168,
   "today": "2026-09-01",
@@ -55,7 +55,7 @@
 }
 ```
 
-## 没通过的题（13 道）
+## 没通过的题（12 道）
 
 ### M01（metrics，0.00 / 1.00 分）
 
@@ -177,37 +177,29 @@
     - 期望：["KB-014"]
     - 实际：["KB-001", "KB-003", "KB-020", "KB-021", "KB-023"]
 
-### N01（health，0.00 / 1.00 分）
-
-- 第 1 轮（未通过）：GET /api/health
-  - 回答：{"status": "ok", "llm_mode": "mock", "kb_docs": 36, "kb_chunks": 25, "valid_sales_rows": 18168, "today": "2026-09-01", "data_period": {"start": "2026-05-01", "end": "2026-08-31"}, "cleaning_report": {"raw_rows": 18506, "removed": {"1_unparseable_date": 8, "2_empty_amount": 150, "3_qty_le_zero": 30, …
-  - ❌ `expect.kb_docs`：kb_docs 差了 1.00（容差 0.0）
-    - 期望：35
-    - 实际：36
-
 ## 全部题目
 
 | 题号 | 类别 | 得分 | 满分 | 耗时（秒） |
 |---|---|---|---|---|
-| M01 | metrics | 0.00 | 1.00 | 2.06 |
-| M02 | metrics | 0.00 | 1.00 | 2.09 |
-| M03 | metrics | 1.00 | 1.00 | 2.08 |
+| M01 | metrics | 0.00 | 1.00 | 2.08 |
+| M02 | metrics | 0.00 | 1.00 | 2.06 |
+| M03 | metrics | 1.00 | 1.00 | 2.06 |
 | M04 | metrics | 1.00 | 1.00 | 2.06 |
-| M05 | metrics | 1.00 | 1.00 | 2.08 |
-| M06 | metrics | 1.00 | 1.00 | 2.06 |
-| R01 | retrieval | 0.00 | 1.00 | 2.08 |
-| R02 | retrieval | 0.00 | 1.00 | 2.06 |
-| R03 | retrieval | 0.00 | 1.00 | 2.08 |
-| R04 | retrieval | 0.00 | 1.00 | 2.05 |
-| R05 | retrieval | 0.00 | 1.00 | 2.06 |
+| M05 | metrics | 1.00 | 1.00 | 2.06 |
+| M06 | metrics | 1.00 | 1.00 | 2.09 |
+| R01 | retrieval | 0.00 | 1.00 | 2.06 |
+| R02 | retrieval | 0.00 | 1.00 | 2.08 |
+| R03 | retrieval | 0.00 | 1.00 | 2.09 |
+| R04 | retrieval | 0.00 | 1.00 | 2.06 |
+| R05 | retrieval | 0.00 | 1.00 | 2.08 |
 | R06 | retrieval | 1.00 | 1.00 | 2.06 |
 | R07 | retrieval | 1.00 | 1.00 | 2.06 |
 | R08 | retrieval | 0.00 | 1.00 | 2.06 |
-| R09 | retrieval | 1.00 | 1.00 | 2.08 |
-| R10 | retrieval | 0.00 | 1.00 | 2.06 |
-| R11 | retrieval | 0.00 | 1.00 | 2.03 |
-| R12 | retrieval | 1.00 | 1.00 | 2.08 |
-| R13 | retrieval | 0.00 | 1.00 | 2.06 |
-| R14 | retrieval | 1.00 | 1.00 | 2.09 |
-| R15 | retrieval | 0.00 | 1.00 | 2.06 |
-| N01 | health | 0.00 | 1.00 | 2.08 |
+| R09 | retrieval | 1.00 | 1.00 | 2.06 |
+| R10 | retrieval | 0.00 | 1.00 | 2.05 |
+| R11 | retrieval | 0.00 | 1.00 | 2.06 |
+| R12 | retrieval | 1.00 | 1.00 | 2.06 |
+| R13 | retrieval | 0.00 | 1.00 | 2.05 |
+| R14 | retrieval | 1.00 | 1.00 | 2.06 |
+| R15 | retrieval | 0.00 | 1.00 | 2.09 |
+| N01 | health | 1.00 | 1.00 | 2.06 |

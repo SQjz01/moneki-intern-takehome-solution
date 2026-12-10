@@ -14,3 +14,14 @@
 ## AI 用法
 - deepseek 网页版
 - 开始给我写现象时候是部分涉及销量的指标题M02、M03得分低。修改完错误去重后，是M03和M06得分变化。
+
+## 问题 2：健康检查返回的文档数不符（N01 题）
+
+| 项 | 内容 |
+|---|---|
+| 现象 | 评测 N01 题得分为 0，`/api/health` 返回的 `kb_docs` 数量不对。 |
+| 假设 | 前同事的代码可能把非文档文件（如 README.md）算进去了，导致统计数量偏大。 |
+| 验证 | 检查 `service.py` 中的 `health` 函数，发现用的是 `rglob("*")` 遍历所有文件。改为只统计 `KB-` 开头的文件后，`curl` 返回 `35`，符合契约。 |
+| 根因 | `starter/kbqa/service.py` 中的 `health` 方法，`kb_docs` 的计算逻辑有误。 |
+| 修复 | 将统计逻辑修改为：`len([p for p in self.settings.kb_dir.rglob("*") if p.is_file() and p.name.startswith("KB-")])`。 |
+| 回归测试 | `curl http://localhost:8000/api/health` 返回 `kb_docs: 35`；重新跑评测，N01 从 0.00 变为 1.00，总分 10.00。 |

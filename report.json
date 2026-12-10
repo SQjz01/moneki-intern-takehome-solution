@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08 15:44:01",
+  "generated_at": "2026-12-10 10:51:37",
   "base_url": "http://localhost:8000",
   "questions_file": "C:\\Users\\36943\\Desktop\\moneki-intern-takehome\\eval\\public_questions.jsonl",
   "kb_dir": "C:\\Users\\36943\\Desktop\\moneki-intern-takehome\\knowledge_base",
@@ -8,10 +8,10 @@
   "only": null,
   "total": {
     "points": 22.0,
-    "earned": 9.0,
-    "ratio": 0.4091,
+    "earned": 10.0,
+    "ratio": 0.4545,
     "questions": 22,
-    "passed": 9
+    "passed": 10
   },
   "per_category": {
     "metrics": {
@@ -30,21 +30,21 @@
     },
     "health": {
       "points": 1.0,
-      "earned": 0.0,
+      "earned": 1.0,
       "questions": 1,
-      "passed": 0,
-      "ratio": 0.0
+      "passed": 1,
+      "ratio": 1.0
     }
   },
   "latency_seconds": {
     "median": 2.063,
     "max": 2.094,
-    "total": 45.5
+    "total": 45.484
   },
   "health": {
     "status": "ok",
     "llm_mode": "mock",
-    "kb_docs": 36,
+    "kb_docs": 35,
     "kb_chunks": 25,
     "valid_sales_rows": 18168,
     "today": "2026-09-01",
@@ -83,12 +83,12 @@
       "points": 1.0,
       "earned": 0.0,
       "passed": false,
-      "latency_seconds": 2.063,
+      "latency_seconds": 2.078,
       "turns": [
         {
           "question": "GET /api/metrics/summary",
           "passed": false,
-          "latency_seconds": 2.063,
+          "latency_seconds": 2.078,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -143,12 +143,12 @@
       "points": 1.0,
       "earned": 0.0,
       "passed": false,
-      "latency_seconds": 2.093,
+      "latency_seconds": 2.063,
       "turns": [
         {
           "question": "GET /api/metrics/summary",
           "passed": false,
-          "latency_seconds": 2.093,
+          "latency_seconds": 2.063,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -203,12 +203,12 @@
       "points": 1.0,
       "earned": 1.0,
       "passed": true,
-      "latency_seconds": 2.078,
+      "latency_seconds": 2.062,
       "turns": [
         {
           "question": "GET /api/metrics/summary",
           "passed": true,
-          "latency_seconds": 2.078,
+          "latency_seconds": 2.062,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -293,12 +293,12 @@
       "points": 1.0,
       "earned": 1.0,
       "passed": true,
-      "latency_seconds": 2.078,
+      "latency_seconds": 2.062,
       "turns": [
         {
           "question": "GET /api/metrics/summary",
           "passed": true,
-          "latency_seconds": 2.078,
+          "latency_seconds": 2.062,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -338,12 +338,12 @@
       "points": 1.0,
       "earned": 1.0,
       "passed": true,
-      "latency_seconds": 2.062,
+      "latency_seconds": 2.094,
       "turns": [
         {
           "question": "GET /api/metrics/daily",
           "passed": true,
-          "latency_seconds": 2.062,
+          "latency_seconds": 2.094,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -367,12 +367,12 @@
       "points": 1.0,
       "earned": 0.0,
       "passed": false,
-      "latency_seconds": 2.078,
+      "latency_seconds": 2.062,
       "turns": [
         {
           "question": "外卖订单多久内可以申请退款",
           "passed": false,
-          "latency_seconds": 2.078,
+          "latency_seconds": 2.062,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -411,12 +411,12 @@
       "points": 1.0,
       "earned": 0.0,
       "passed": false,
-      "latency_seconds": 2.063,
+      "latency_seconds": 2.079,
       "turns": [
         {
           "question": "牛肉poke 含哪些过敏原",
           "passed": false,
-          "latency_seconds": 2.063,
+          "latency_seconds": 2.079,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -455,12 +455,12 @@
       "points": 1.0,
       "earned": 0.0,
       "passed": false,
-      "latency_seconds": 2.078,
+      "latency_seconds": 2.093,
       "turns": [
         {
           "question": "Super Souper 周五晚上营业到几点",
           "passed": false,
-          "latency_seconds": 2.078,
+          "latency_seconds": 2.093,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -499,12 +499,12 @@
       "points": 1.0,
       "earned": 0.0,
       "passed": false,
-      "latency_seconds": 2.047,
+      "latency_seconds": 2.063,
       "turns": [
         {
           "question": "三文鱼那次断供供应商赔了多少钱",
           "passed": false,
-          "latency_seconds": 2.047,
+          "latency_seconds": 2.063,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -543,12 +543,12 @@
       "points": 1.0,
       "earned": 0.0,
       "passed": false,
-      "latency_seconds": 2.062,
+      "latency_seconds": 2.078,
       "turns": [
         {
           "question": "发票怎么开",
           "passed": false,
-          "latency_seconds": 2.062,
+          "latency_seconds": 2.078,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -587,12 +587,12 @@
       "points": 1.0,
       "earned": 1.0,
       "passed": true,
-      "latency_seconds": 2.063,
+      "latency_seconds": 2.062,
       "turns": [
         {
           "question": "净营业额怎么算，退款算不算进去",
           "passed": true,
-          "latency_seconds": 2.063,
+          "latency_seconds": 2.062,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -620,12 +620,12 @@
       "points": 1.0,
       "earned": 1.0,
       "passed": true,
-      "latency_seconds": 2.062,
+      "latency_seconds": 2.063,
       "turns": [
         {
           "question": "今年 618 牛肉poke 的活动价和目标销量",
           "passed": true,
-          "latency_seconds": 2.062,
+          "latency_seconds": 2.063,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -653,12 +653,12 @@
       "points": 1.0,
       "earned": 0.0,
       "passed": false,
-      "latency_seconds": 2.063,
+      "latency_seconds": 2.062,
       "turns": [
         {
           "question": "现在单笔充值 500 送多少",
           "passed": false,
-          "latency_seconds": 2.063,
+          "latency_seconds": 2.062,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -697,12 +697,12 @@
       "points": 1.0,
       "earned": 1.0,
       "passed": true,
-      "latency_seconds": 2.078,
+      "latency_seconds": 2.063,
       "turns": [
         {
           "question": "味噌拉面在数据库里叫什么",
           "passed": true,
-          "latency_seconds": 2.078,
+          "latency_seconds": 2.063,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -730,12 +730,12 @@
       "points": 1.0,
       "earned": 0.0,
       "passed": false,
-      "latency_seconds": 2.062,
+      "latency_seconds": 2.047,
       "turns": [
         {
           "question": "S04 为什么不卖吞拿鱼三明治了",
           "passed": false,
-          "latency_seconds": 2.062,
+          "latency_seconds": 2.047,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -774,12 +774,12 @@
       "points": 1.0,
       "earned": 0.0,
       "passed": false,
-      "latency_seconds": 2.032,
+      "latency_seconds": 2.062,
       "turns": [
         {
           "question": "冷萃乌龙茶首月的目标销量是多少",
           "passed": false,
-          "latency_seconds": 2.032,
+          "latency_seconds": 2.062,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -818,12 +818,12 @@
       "points": 1.0,
       "earned": 1.0,
       "passed": true,
-      "latency_seconds": 2.078,
+      "latency_seconds": 2.063,
       "turns": [
         {
           "question": "S03 六月停业几天，什么原因",
           "passed": true,
-          "latency_seconds": 2.078,
+          "latency_seconds": 2.063,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -851,12 +851,12 @@
       "points": 1.0,
       "earned": 0.0,
       "passed": false,
-      "latency_seconds": 2.062,
+      "latency_seconds": 2.047,
       "turns": [
         {
           "question": "台风那天几点提前闭店",
           "passed": false,
-          "latency_seconds": 2.062,
+          "latency_seconds": 2.047,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -896,12 +896,12 @@
       "points": 1.0,
       "earned": 1.0,
       "passed": true,
-      "latency_seconds": 2.094,
+      "latency_seconds": 2.062,
       "turns": [
         {
           "question": "S05 那天为什么只能收现金",
           "passed": true,
-          "latency_seconds": 2.094,
+          "latency_seconds": 2.062,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -929,12 +929,12 @@
       "points": 1.0,
       "earned": 0.0,
       "passed": false,
-      "latency_seconds": 2.063,
+      "latency_seconds": 2.094,
       "turns": [
         {
           "question": "员工折扣几折，能不能和活动叠加",
           "passed": false,
-          "latency_seconds": 2.063,
+          "latency_seconds": 2.094,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
@@ -971,18 +971,18 @@
       "id": "N01",
       "category": "health",
       "points": 1.0,
-      "earned": 0.0,
-      "passed": false,
-      "latency_seconds": 2.078,
+      "earned": 1.0,
+      "passed": true,
+      "latency_seconds": 2.062,
       "turns": [
         {
           "question": "GET /api/health",
-          "passed": false,
-          "latency_seconds": 2.078,
+          "passed": true,
+          "latency_seconds": 2.062,
           "answer_type": null,
           "citations": [],
           "trace_id": null,
-          "answer": "{\"status\": \"ok\", \"llm_mode\": \"mock\", \"kb_docs\": 36, \"kb_chunks\": 25, \"valid_sales_rows\": 18168, \"today\": \"2026-09-01\", \"data_period\": {\"start\": \"2026-05-01\", \"end\": \"2026-08-31\"}, \"cleaning_report\": {\"raw_rows\": 18506, \"removed\": {\"1_unparseable_date\": 8, \"2_empty_amount\": 150, \"3_qty_le_zero\": 30, \"4_store_not_in_stores\": 10, \"5_product_not_in_products\": 40, \"6_duplicate_row\": 100, \"note_unparsea…",
+          "answer": "{\"status\": \"ok\", \"llm_mode\": \"mock\", \"kb_docs\": 35, \"kb_chunks\": 25, \"valid_sales_rows\": 18168, \"today\": \"2026-09-01\", \"data_period\": {\"start\": \"2026-05-01\", \"end\": \"2026-08-31\"}, \"cleaning_report\": {\"raw_rows\": 18506, \"removed\": {\"1_unparseable_date\": 8, \"2_empty_amount\": 150, \"3_qty_le_zero\": 30, \"4_store_not_in_stores\": 10, \"5_product_not_in_products\": 40, \"6_duplicate_row\": 100, \"note_unparsea…",
           "checks": [
             {
               "name": "request",
@@ -990,10 +990,7 @@
             },
             {
               "name": "expect.kb_docs",
-              "passed": false,
-              "expected": 35,
-              "actual": 36,
-              "reason": "kb_docs 差了 1.00（容差 0.0）"
+              "passed": true
             },
             {
               "name": "expect.valid_sales_rows",

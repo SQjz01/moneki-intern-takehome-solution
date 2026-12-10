@@ -67,7 +67,10 @@ class Service:
         return {
             "status": "ok",
             "llm_mode": self.settings.llm_mode,
-            "kb_docs": sum(1 for path in self.settings.kb_dir.rglob("*") if path.is_file()),
+
+            # 修改处："kb_docs": sum(1 for path in self.settings.kb_dir.rglob("*") if path.is_file()),
+            "kb_docs": len([p for p in self.settings.kb_dir.rglob("*") if p.is_file() and p.name.startswith("KB-")]),
+
             "kb_chunks": len(self.index.chunks),
             "valid_sales_rows": self.tools.valid_sales_rows(),
             "today": self.settings.today.isoformat(),

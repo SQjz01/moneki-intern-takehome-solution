@@ -88,6 +88,7 @@ class DataTools:
         """营业额、退款、订单数、客单价、销量。客单价 = 营业额 ÷ 明细行数。"""
         where, params = self._where(start, end, store_id, product_id)
         # 退款行不是营业，直接排掉，省得把营业额算少了。
+
         row = self.conn.execute(
             """
             SELECT COALESCE(SUM(amount_cents), 0),
@@ -99,6 +100,7 @@ class DataTools:
             % where,
             params,
         ).fetchone()
+
         net_cents, refund_cents, orders, qty = int(row[0]), int(row[1]), int(row[2]), int(row[3])
         aov = round2(Decimal(net_cents) / 100 / orders) if orders else None
         return {
@@ -107,7 +109,11 @@ class DataTools:
             "store_id": store_id,
             "product_id": product_id,
             "net_revenue": yuan(net_cents),
+            # 修改处：
             "refund_amount": yuan(-refund_cents),
+            # "refund_amount": yuan(refund_cents),
+
+
             "orders": orders,
             "aov": aov,
             "qty": qty,
@@ -116,6 +122,7 @@ class DataTools:
     def daily_metrics(self, start: str, end: str, store_id=None, product_id=None) -> dict:
         """区间内每一天都要有一条记录，没有营业额的日期也要出现。"""
         where, params = self._where(start, end, store_id, product_id)
+
         rows = self.conn.execute(
             """
             SELECT date,
@@ -126,6 +133,7 @@ class DataTools:
             % where,
             params,
         ).fetchall()
+        
         found = {r[0]: (int(r[1]), int(r[2])) for r in rows}
         days = []
         cursor = date.fromisoformat(start)

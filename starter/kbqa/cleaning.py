@@ -126,7 +126,10 @@ def clean_rows(
                 report.note_unparseable_amount += 1
             continue
         qty = parse_qty(row["qty"])
+
         if qty is None or qty <= 0:
+        # 修改第一次（第一处错误时候使用M03,M06）：
+        # if qty is None or qty == 0:
             report.removed["3_qty_le_zero"] += 1
             continue
         store_id = normalise_id(row["store_id"])
@@ -139,7 +142,9 @@ def clean_rows(
             continue
         order_id = (row["order_id"] or "").strip()
         payment = (row["payment"] or "").strip()
+
         key = (order_id, day.isoformat(), store_id, product_id, qty, cents, payment)
+
         # 修改处if order_id in seen:
         if key in seen:
             report.removed["6_duplicate_row"] += 1
