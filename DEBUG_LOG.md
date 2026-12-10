@@ -39,3 +39,15 @@
 | 根因 | `starter/kbqa/tools.py` 中`query_metrics` 的 SQL 查询语句错误。 |
 | 修复 | 将 SQL 修改为：用 `CASE WHEN is_refund = 1 THEN amount_cents` 计算退款；用 `COUNT(DISTINCT CASE WHEN is_refund = 0 THEN order_id END)` 算有效订单；用 `CASE WHEN is_refund = 0 THEN qty ELSE -qty END` 算销量。 |
 | 回归测试 | 终端 `curl` 接口返回数值完全匹配期望（营业额 157717，退款 711）。重跑 `python eval\run_eval.py`，M01-M06 全绿，总分从 10.00 提升至 12.00。 
+
+## 问题 4：中文分词失效导致检索返回全量无关文档（R 系列题）
+
+| 项 | 内容 |
+|---|---|
+| 现象 | 请求 `/api/retrieve` 接口时（如查询“外卖订单多久内可以申请退款”），期望返回 `KB-013`，实际却返回了 `["KB-001", "KB-003", "KB-020", ...]` 等完全不相关的文档。 |
+| 假设 | 检索匹配逻辑彻底失效，导致系统全部判定为 0 分，随后为了满足 API 契约要求，用默认排序强制补位了 5 条数据。 |
+| 验证 | 检查 `tokenizer.py`，发现使用了 `text.split()`。中文句子没有空格，整句被当成了一个长字符串，导致无法与知识库中切好的文本匹配。 |
+| 根因 | `starter/kbqa/tokenizer.py` 中 `return normalise(text).split()` 无法处理中文。 |
+| 修复 | 改写 `tokenize` 函数，通过正则提取英文单词，并生成中文双字（Bigram），使查询词能准确匹配文档索引。 |
+| 回归测试 | 重新运行 `run_eval.py`，R02（牛肉poke含哪些过敏原）、R06 等能正确检索到 `KB-040`、`KB-026` 等目标文档，总分提升至 15.00。 |
+

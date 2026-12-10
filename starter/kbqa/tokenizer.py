@@ -18,8 +18,20 @@ def normalise(text: str) -> str:
 
 
 def tokenize(text: str) -> list[str]:
-    """按空白切词，直接喂给 BM25。"""
-    return normalise(text).split()
+    # 修改处："""按空白切词，直接喂给 BM25。"""
+    # return normalise(text).split()
+
+    # """按双字切分中文，按空格切分英文。"""
+    import re
+    text = normalise(text)
+    # 提取英文单词和数字
+    words = re.findall(r'[a-zA-Z0-9]+', text)
+    # 提取中文字符
+    chinese_chars = re.findall(r'[\u4e00-\u9fa5]', text)
+    # 中文切分为双字词（Bigram），比如“退款”->“退款”，既保证匹配率，又防止单字报错
+    bigrams = [chinese_chars[i] + chinese_chars[i+1] for i in range(len(chinese_chars) - 1)]
+    return words + bigrams
+
     
 
 
