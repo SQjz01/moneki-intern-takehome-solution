@@ -89,17 +89,25 @@ class DataTools:
         where, params = self._where(start, end, store_id, product_id)
         # 退款行不是营业，直接排掉，省得把营业额算少了。
 
-        row = self.conn.execute(
-            """
-            SELECT COALESCE(SUM(amount_cents), 0),
-                   0,
-                   COUNT(*),
-                   COALESCE(SUM(qty), 0)
-            FROM sales_clean WHERE %s AND is_refund = 0
-            """
-            % where,
-            params,
-        ).fetchone()
+        # 修改处： row = self.conn.execute(
+        #     """
+        #     SELECT COALESCE(SUM(amount_cents), 0),
+        #            0,
+        #            COUNT(*),
+        #            COALESCE(SUM(qty), 0)
+        #     FROM sales_clean WHERE %s AND is_refund = 0
+        #     """
+        #     % where,
+        #     params,
+        # ).fetchone()
+
+        sql = """
+            SELECT COALESCE(SUM(amount_cents), 0) AS net_revenue,
+                   COALESCE(ABS(SUM(CASE WHEN amount_cents < 0 THEN amount_cents ELSE 0 END)), 0) AS refund_amount,
+                   COUNT(DISTINCT CASE WHEN amount_cents > 0 THEN order_id END) AS orders,
+                   COALESCE(SUM(CASE WHEN is_refund = 0 THEN qty ELSE -qty END), 0) AS qty
+            FROM sales_clean WHERE """ + where
+        row = self.conn.execute(sql, params).fetchone()
 
         net_cents, refund_cents, orders, qty = int(row[0]), int(row[1]), int(row[2]), int(row[3])
         aov = round2(Decimal(net_cents) / 100 / orders) if orders else None
@@ -109,9 +117,8 @@ class DataTools:
             "store_id": store_id,
             "product_id": product_id,
             "net_revenue": yuan(net_cents),
-            # 修改处：
-            "refund_amount": yuan(-refund_cents),
-            # "refund_amount": yuan(refund_cents),
+            # 修改处："refund_amount": yuan(-refund_cents),
+            "refund_amount": yuan(refund_cents),
 
 
             "orders": orders,

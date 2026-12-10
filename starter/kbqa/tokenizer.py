@@ -20,6 +20,7 @@ def normalise(text: str) -> str:
 def tokenize(text: str) -> list[str]:
     """按空白切词，直接喂给 BM25。"""
     return normalise(text).split()
+    
 
 
 def content_tokens(text: str) -> list[str]:

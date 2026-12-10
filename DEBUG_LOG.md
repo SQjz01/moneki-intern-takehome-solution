@@ -25,3 +25,17 @@
 | 根因 | `starter/kbqa/service.py` 中的 `health` 方法，`kb_docs` 的计算逻辑有误。 |
 | 修复 | 将统计逻辑修改为：`len([p for p in self.settings.kb_dir.rglob("*") if p.is_file() and p.name.startswith("KB-")])`。 |
 | 回归测试 | `curl http://localhost:8000/api/health` 返回 `kb_docs: 35`；重新跑评测，N01 从 0.00 变为 1.00，总分 10.00。 |
+
+## 问题 3：指标计算错误导致营业额与退款对不上（M01/M02 题）
+
+| 项 | 内容 |
+|---|---|
+| 现象 | 评测 M01 和 M02 题得分为 0.00。接口返回的退款金额 `refund_amount` 为 0.0，净营业额偏大，有效订单数偏多，销量偏大。 |
+| 假设 | 前同事在 SQL 中排除了退款行（`is_refund = 0`），或者写死了退款金额。同时，客单价计算用了总行数而非去重后的订单数。 |
+| 验证 | 1. 初始 `curl "http://localhost:8000/api/metrics/summary?start=2026-06-01&end=2026-06-30"` 返回 `"refund_amount": 0.0`，证实没有统计退款。
+         2. 检查 `tools.py` 发现 SQL 写死了 `0` 且过滤了 `is_refund = 0`。
+         3. 修改 SQL 后，执行 `curl` 验证，返回数据完全符合 `KB-001` 口径（`"net_revenue": 157717.0, "refund_amount": 711.0`）。 
+
+| 根因 | `starter/kbqa/tools.py` 中`query_metrics` 的 SQL 查询语句错误。 |
+| 修复 | 将 SQL 修改为：用 `CASE WHEN is_refund = 1 THEN amount_cents` 计算退款；用 `COUNT(DISTINCT CASE WHEN is_refund = 0 THEN order_id END)` 算有效订单；用 `CASE WHEN is_refund = 0 THEN qty ELSE -qty END` 算销量。 |
+| 回归测试 | 终端 `curl` 接口返回数值完全匹配期望（营业额 157717，退款 711）。重跑 `python eval\run_eval.py`，M01-M06 全绿，总分从 10.00 提升至 12.00。 
